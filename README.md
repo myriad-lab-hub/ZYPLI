@@ -1,24 +1,33 @@
 # ZYPLI
 
-The Linkly URL shortener.
+A private one-page URL shortener to shorten, edit and delete links. Next.js + Postgres.
 
-Shorten, edit and delete links on one page. Next.js + Postgres.
+Each user signs in and sees only their own links. There is no public sign-up. Opening a short link needs no login.
 
-Links belong to the browser that made them (a cookie). There are no accounts.
+## Users
+
+Put the database connection string in `.env.local` (see `.env.example`), then:
+
+    npm install
+    npm run user add alice       # prints a generated password
+    npm run user reset alice     # new password, signs them out everywhere
+    npm run user remove alice    # their short links keep working
+    npm run user list
+
+The first command also creates the database tables. Needs Node 22.18 or newer.
 
 ## Run locally
 
-    npm install
-    cp .env.example .env.local        # set DATABASE_URL
-    node --env-file=.env.local scripts/setup-db.mjs
     npm run dev
 
 ## Test
 
-    TEST_DATABASE_URL=postgres://... npm test    # drops the links table
+    TEST_DATABASE_URL=postgres://... npm test    # drops every table
 
-## Deploy
+## Deploy (GitHub + Vercel only)
 
-1. Create a free Postgres database at neon.tech and run the setup script against it.
-2. Push this folder to GitHub and import it in Vercel.
-3. Add `DATABASE_URL` in the Vercel project settings.
+1. At vercel.com/new, sign in with GitHub and import this repository. Click Deploy.
+2. In the project, open Storage, create a Neon (Postgres) database and connect it to the project.
+3. Redeploy from the Deployments tab, so the app picks up the database connection.
+4. Copy the database's connection string from its Storage page into `.env.local` on your computer as `DATABASE_URL=...`.
+5. Run `npm run user add <name>`, then sign in at your Vercel address.

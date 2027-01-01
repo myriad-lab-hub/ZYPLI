@@ -1,4 +1,4 @@
-const RESERVED = new Set(['api', 'about', 'admin', 'contact', 'dashboard', 'faq', 'links', 'login', 'privacy', 'terms'])
+const RESERVED = new Set(['api', 'about', 'admin', 'contact', 'dashboard', 'faq', 'links', 'login', 'logout', 'privacy', 'terms'])
 
 /** Returns the normalised URL, or throws a message safe to show the user. */
 export function cleanUrl(input: string, ownHost: string): string {
@@ -15,7 +15,7 @@ export function cleanUrl(input: string, ownHost: string): string {
   if (url.protocol !== 'http:' && url.protocol !== 'https:') throw new UserError('Only http and https links work.')
   if (url.username || url.password) throw new UserError('Links with a username or password are not allowed.')
   if (!url.hostname.includes('.')) throw new UserError('That does not look like a web address.')
-  if (url.host.toLowerCase() === ownHost.toLowerCase()) throw new UserError('That is already a Linkly link.')
+  if (url.host.toLowerCase() === ownHost.toLowerCase()) throw new UserError('That is already a ZYPLI link.')
   if (url.href.length > 2048) throw new UserError('That URL is too long.')
   return url.href
 }

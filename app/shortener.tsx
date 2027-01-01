@@ -20,6 +20,7 @@ export default function Shortener({ links, host }: { links: Link[]; host: string
     start(async () => {
       const result = await work().catch((): Result => ({ ok: false, error: 'No connection. Please try again.' }))
       if (result.ok) done(result.code)
+      else if (result.signedOut) location.assign('/login')
       else toast.error(result.error)
     })
   }
@@ -67,7 +68,6 @@ export default function Shortener({ links, host }: { links: Link[]; host: string
       </form>
 
       <h2>Your links</h2>
-      <p className="hint">Saved to this browser. Clearing cookies removes your access to edit them.</p>
       {links.length === 0 && <p className="empty">No links yet. Shorten your first one above.</p>}
       <ul>
         {links.map(({ code, url }) => (

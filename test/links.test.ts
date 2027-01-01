@@ -4,13 +4,13 @@ import { after, before, test } from 'node:test'
 import postgres from 'postgres'
 import { createLink, deleteLink, findUrl, listLinks, updateLink } from '../lib/links.ts'
 
-// Needs a throwaway database: it drops the links table.
+// Needs a throwaway database: it drops every table.
 const sql = postgres(process.env.TEST_DATABASE_URL!, { onnotice: () => {} })
-const HOST = 'linkly.test'
+const HOST = 'zypli.test'
 const make = (url: string, alias = '', owner = 'a', ip = '1') => createLink(sql, owner, ip, { url, alias }, HOST)
 
 before(async () => {
-  await sql`drop table if exists links`
+  await sql`drop table if exists links, sessions, login_attempts, users`
   await sql.unsafe(readFileSync('schema.sql', 'utf8'))
 })
 after(() => sql.end())

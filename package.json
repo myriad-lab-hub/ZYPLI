@@ -1,13 +1,13 @@
 {
-  "name": "linkly",
+  "name": "zypli",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "db:setup": "node scripts/setup-db.mjs",
-    "test": "node --test test/*.test.ts"
+    "user": "node --env-file-if-exists=.env.local scripts/user.ts",
+    "test": "node --test --test-concurrency=1 test/*.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -22,5 +22,8 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "typescript": "^7.1.2"
+  },
+  "engines": {
+    "node": ">=22.18"
   }
 }
